@@ -1,15 +1,17 @@
 export class ProfilePage {
 	constructor(page) {
 		// техническое описание страницы
-		this.editProfileButton = page.getByRole('link', { name: 'Login' });
-        this.profileHeader = page.getByRole('link', { name: 'Login' });
-        this.tabMyArticles = page.getByRole('heading', { name: 'name' });
-		this.tabFavorArticles = page.getByRole('heading', { name: 'name' });
-		this.tabMyArticlesText = page.getByRole('heading', { name: 'name' });
-		this.tabFavorArticlesText = page.getByRole('heading', { name: 'name' });
+		this.page = page;
+		this.editProfileButton = page.getByRole('link', { name: 'Edit Profile Settings' });
+        this.profileHeader = page.getByRole('heading', { name: 'Settings' });
+        this.tabMyArticles = page.getByRole('link', { name: 'My Articles' });
+		this.tabFavorArticles = page.getByRole('link', { name: 'Favorited Articles' });
+		this.tabMyArticlesText = page.locator('[data-testid="my-articles"]');
+		this.tabFavorArticlesText = page.locator('[data-testid="favorited-articles"]');
 	}
-	// бизнесовые действия со страницой
-	async gotoRegister() {
-		await this.signupLink.click();
+	
+	// Метод для перехода к редактированию профиля
+	async goToEditProfile() {
+		await this.editProfileButton.click();
 	}
 }
