@@ -37,33 +37,23 @@ test.describe("Обновление профиля", () => {
     // 4. Проверить заголовок
     await expect(settingsPage.settingsHeader).toBeVisible();
 
-    // 5. Очистить имя
-    await settingsPage.yourNameInput.clear();
-
-    // 6. Ввести имя
+    // 5. Обновить имя и почту в профиле (все в одном методе)
     const newName = faker.person.fullName();
-    await settingsPage.yourNameInput.fill(newName);
-
-    // 7. Очистить почту
-    await settingsPage.emailInput.clear();
-
-    // 8. Ввести почту
     const newEmail = faker.internet.email();
-    await settingsPage.emailInput.fill(newEmail);
+    
+    // Все действия по заполнению и обновлению в одном методе
+    await settingsPage.updateProfileFields(newName, newEmail);
 
-    // 9. Нажать обновить настройки
-    await settingsPage.updateSettingsButton.click();
-
-    // 10. Проверить что апдейт сеттингс не отображается (страница обновилась без ошибок)
+    // 6. Проверить что апдейт сеттингс не отображается (страница обновилась без ошибок)
     await expect(settingsPage.updateSettingsButton).not.toBeVisible();
 
-    // 11. Проверить что имя профиля новое (рядом с тогглом)
+    // 7. Проверить что имя профиля новое (рядом с тогглом)
     await expect(mainPage.userDropdown).toHaveText(newName);
 
-    // 12. Проверить что в инпуте предзаполнено новое имя
+    // 8. Проверить что в инпуте предзаполнено новое имя
     await expect(settingsPage.yourNameInput).toHaveValue(newName);
 
-    // 13. Проверить что в инпуте предзаполнена новая почта
+    // 9. Проверить что в инпуте предзаполнена новая почта
     await expect(settingsPage.emailInput).toHaveValue(newEmail);
   });
 });

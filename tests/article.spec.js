@@ -3,7 +3,7 @@ import { faker } from "@faker-js/faker";
 import {
   MainPage,
   RegisterPage,
-  EditorPage,
+ // EditorPage,
   ArticlePage,
 } from "../src/pages/index";
 
@@ -39,10 +39,7 @@ test.describe("Действия со статьёй", () => {
     await mainPage.clickNewArticleButton();
 
     // 2. Ввести имя, описание, текст, тег
-    await articlePage.fillArticleTitle(articleData.title);
-    await articlePage.fillArticleAbout(articleData.about);
-    await articlePage.fillArticleText(articleData.body);
-    await articlePage.fillArticleTags(articleData.tags);
+    await articlePage.fillArticleForm(articleData);
 
     // 3. Нажать публиковать
     await articlePage.clickPublishArticleButton();
@@ -80,26 +77,20 @@ test.describe("Действия со статьёй", () => {
     await mainPage.clickNewArticleButton();
 
     // 2. Ввести имя, описание, текст, тег
-    await articlePage.fillArticleTitle(articleData.title);
-    await articlePage.fillArticleAbout(articleData.about);
-    await articlePage.fillArticleText(articleData.body);
-    await articlePage.fillArticleTags(articleData.tags);
+    await articlePage.fillArticleForm(articleData);
 
     // 3. Нажать публиковать
     await articlePage.clickPublishArticleButton();
 
     // 4. Создаем экземпляр ArticlePage (уже создан выше)
-    // 5. Ввести комментарий
+    // 5. Ввести комментарий и отправить
     const commentText = faker.lorem.sentence(2);
-    await articlePage.enterComment(commentText);
+    await articlePage.addComment(commentText);
 
-    // 6. Нажать post comment
-    await articlePage.postCommentButton.click();
-
-    // 7. Проверить что отображается комментарий
+    // 6. Проверить что отображается комментарий
     await articlePage.checkCommentDisplayed(commentText);
 
-    // 8. Проверить что отображается пользователь
+    // 7. Проверить что отображается пользователь
     await articlePage.checkAuthorDisplayed(user.name);
   });
 
@@ -119,7 +110,7 @@ test.describe("Действия со статьёй", () => {
     /// 0. Зарегистрироваться
     const mainPage = new MainPage(page);
     const registerPage = new RegisterPage(page);
-    const editorPage = new EditorPage(page);
+    //const editorPage = new EditorPage(page);
     const articlePage = new ArticlePage(page);
 
     await mainPage.gotoRegister();
@@ -129,10 +120,7 @@ test.describe("Действия со статьёй", () => {
     await mainPage.clickNewArticleButton();
 
     // 2. Ввести имя, описание, текст, тег
-    await articlePage.fillArticleTitle(articleData.title);
-    await articlePage.fillArticleAbout(articleData.about);
-    await articlePage.fillArticleText(articleData.body);
-    await articlePage.fillArticleTags(articleData.tags);
+    await articlePage.fillArticleForm(articleData);
 
     // 3. Нажать публиковать
     await articlePage.clickPublishArticleButton();

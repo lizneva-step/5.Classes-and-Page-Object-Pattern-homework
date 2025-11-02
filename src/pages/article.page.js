@@ -35,31 +35,26 @@ export class ArticlePage {
 
   // Методы для взаимодействия со страницей комментариев
   // Бизнесовые действия со страницей комментариев
-  async enterComment(commentText) {
-    return test.step("Ввод комментария", async (step) => {
-      await this.inputComment.fill(commentText);
-    });
-  }
-
-  async postComment() {
-    return test.step("Отправка комментария", async (step) => {
-      await this.postCommentButton.click();
-    });
-  }
+  async addComment(commentText) {
+  return test.step("Добавление комментария", async (step) => {
+    await this.inputComment.fill(commentText);
+    await this.postCommentButton.click();
+  });
+}
 
   async checkCommentDisplayed(commentText) {
-    return test.step("Проверка отображения комментария", async (step) => {
-      await expect(this.articleComment).toHaveText(commentText);
-    });
-  }
+  return test.step("Проверка отображения комментария", async (step) => {
+    await expect(this.articleComment).toHaveText(commentText);
+  });
+}
 
-  async checkAuthorDisplayed(authorName) {
-    return test.step("Проверка отображения автора комментария", async (step) => {
-      // Берем второй элемент из списка (индекс 1)
-      const secondAuthor = this.commentAuthor.nth(1);
-      await expect(secondAuthor).toHaveText(authorName);
-    });
-  }
+async checkAuthorDisplayed(authorName) {
+  return test.step("Проверка отображения автора комментария", async (step) => {
+    // Берем второй элемент из списка (индекс 1)
+    const secondAuthor = this.commentAuthor.nth(1);
+    await expect(secondAuthor).toHaveText(authorName);
+  });
+}
 
   // Метод для проверки конкретного тега
   tagByText(tagText) {
@@ -69,35 +64,20 @@ export class ArticlePage {
   }
 
   // Бизнесовые действия со страницей редактора
-  async fillArticleTitle(title) {
-    return test.step("Заполнение заголовка статьи", async (step) => {
-      await this.inputArticleTitle.fill(title);
-    });
-  }
+async fillArticleForm(articleData) {
+  return test.step("Заполнение формы статьи", async (step) => {
+    await this.inputArticleTitle.fill(articleData.title);
+    await this.inputAbout.fill(articleData.about);
+    await this.inputArticleText.fill(articleData.body);
+    await this.inputTags.fill(articleData.tags);
+  });
+}
 
-  async fillArticleAbout(about) {
-    return test.step("Заполнение описания статьи", async (step) => {
-      await this.inputAbout.fill(about);
-    });
-  }
-
-  async fillArticleText(text) {
-    return test.step("Заполнение текста статьи", async (step) => {
-      await this.inputArticleText.fill(text);
-    });
-  }
-
-  async fillArticleTags(tags) {
-    return test.step("Заполнение тегов статьи", async (step) => {
-      await this.inputTags.fill(tags);
-    });
-  }
-
-  async clickPublishArticleButton() {
-    return test.step("Клик по кнопке публикации статьи", async (step) => {
-      await this.publishArticleButton.click();
-    });
-  }
+async clickPublishArticleButton() {
+  return test.step("Клик по кнопке публикации статьи", async (step) => {
+    await this.publishArticleButton.click();
+  });
+}
 
   async handleDeleteConfirmationDialog() {
     return test.step("Обработка диалогового окна подтверждения удаления", async (step) => {
